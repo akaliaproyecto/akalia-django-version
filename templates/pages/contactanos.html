@@ -1,0 +1,24 @@
+{% extends 'pages/base.html' %}
+{% block title %}Akalia - Inicio {% endblock %}
+{% load static %}
+
+{% block content %}
+
+  <main class="flex-grow-1 d-flex flex-column justify-content-start">
+    <section class="container d-flex flex-column align-items-center justify-content-center py-5 ">
+      <h3 class="text-center text-negro mb-4">Contáctanos</h3>
+      <form class="w-100" style="max-width:400px;">
+        <div class="mb-3">
+          <label for="mensaje" class="form-label text-negro">Mensaje</label>
+          <input type="text" class="form-control" id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí" required minlength="10" maxlength="500" pattern=".{10,}" oninvalid="this.setCustomValidity('El mensaje debe tener al menos 10 caracteres.')" oninput="this.setCustomValidity('')">
+        </div>
+        <div class="mb-3">
+          <label for="correo" class="form-label text-negro">Correo electrónico</label>
+          <input type="email" class="form-control" id="correo" name="correo" placeholder="tu@email.com" required pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" oninvalid="this.setCustomValidity('Ingresa un correo electrónico válido.')" oninput="this.setCustomValidity('')">
+        </div>
+        <button type="submit" class="btn btn-explorar w-100">Enviar</button>
+      </form>
+    </section>
+</main>
+
+{% endblock %}

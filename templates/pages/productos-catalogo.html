@@ -1,0 +1,41 @@
+{% extends 'pages/base.html' %}
+{% block title %}Akalia - Productos {% endblock %}
+{% load static %}
+{% block content %}
+<main>
+  <section class=" py-4 container d-flex align-items-center justify-content-center flex-column gap-3">
+    <h2 class="mb-3 fw-semibold">Productos</h2>
+    <div class="row col-12 justify-content-center mx-md-5 my-3 flex-wrap">
+      {% for producto in productos %}
+
+      <div class=" col-10 col-sm-6  col-lg-3 mb-4 px-3 d-flex justify-content-center">
+        <article class="product-card card rounded-0 border-0 w-100">
+
+          <a href="{% url 'core:detalle_producto' producto.pk %}">
+            <!-- {{producto.imagenProducto }} -->
+            <img class="card-img-top img-fluid object-fit-cover rounded-0"
+              src="{% if producto.imagenes.first %}{{ producto.imagenes.first.imagen.url }}{% else %}{% static 'akalia/img/imgs/banner.svg' %}{% endif %}" />
+          </a>
+
+          <div class="card-body bg-light">
+            <h5 class="card-title mb-1 text-truncate w-100">
+              {{ producto.nombre }}
+            </h5>
+            <p class="card-text text-muted mb-2 text-truncate w-100">
+              {{ producto.descripcion }}
+            </p>
+            <p class="fw-semibold text-dark mb-0">
+              {{ producto.precio | floatformat:0 }}
+            </p>
+          </div>
+        </article>
+      </div>
+
+      {% empty %}
+      <li><span>Sin productos</span></li>
+      {% endfor %}
+    </div>
+  </section>
+
+</main>
+{% endblock %}
