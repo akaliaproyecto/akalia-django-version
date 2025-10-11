@@ -1,0 +1,46 @@
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content akalia-modal">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Inicia sesión</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+
+        <form id="loginForm" method="POST" novalidate>
+          {% if form.errors %}
+            <div class="alert alert-danger">
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <div>{{ error }}</div>
+                {% endfor %}
+              {% endfor %}
+              {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% csrf_token %}
+          <div class="mb-3 text-start">
+            <label for="correoLogin" class="form-label">Correo</label>
+            <input type="email" class="akalia-input" id="correoLogin" name="username" autocomplete="email">
+            <div id="emailLoginError" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label for="contrasenaLogin" class="form-label">Contraseña</label>
+            <input type="password" class="akalia-input" id="contrasenaLogin" name="password" autocomplete="current-password">
+            <div id="contrasenaLoginError" class="invalid-feedback"></div>
+          </div>
+
+          <button type="submit" class="btn btn-terracota w-100 mb-3">Entrar</button>
+          <a href="#" class="link-akalia d-block text-start" data-bs-toggle="modal" data-bs-target="#registerModal"
+            data-bs-dismiss="modal">Crear cuenta</a>
+        </form>
+
+
+      </div>
+    </div>
+  </div>
+</div>

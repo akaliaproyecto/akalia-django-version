@@ -21,10 +21,7 @@ def detalle_producto(request, pk):
     producto = get_object_or_404(Producto, pk=pk)
     categorias = Categoria.objects.all()
     imagenes = ProductoImagen.objects.all()
-    # Si el usuario es propietario, muestra la vista privada
-    if request.user.is_authenticated and hasattr(producto, 'emprendimiento') and producto.emprendimiento.propietario == request.user:
-        return render(request, 'pages/usuario-producto-ver.html', {'producto': producto, "categorias": categorias, "imagenes": imagenes})
-    # Si no, muestra la vista pública
+    # Muestra la vista pública del producto
     login_form = LoginForm()
     return render(request, 'pages/producto-detalle.html', {'producto': producto, "categorias": categorias, "imagenes": imagenes, "form": login_form})
 

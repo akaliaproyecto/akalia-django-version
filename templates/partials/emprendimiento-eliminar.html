@@ -8,17 +8,15 @@
 
       <div class="modal-body">
         <p class="mb-3">
-          ¿Seguro que deseas eliminar <strong>{{ emprendimiento.nombre }}</strong>?  
+          ¿Seguro que deseas eliminar este emprendimiento?  
           Esta acción no se puede deshacer.
         </p>
 
-  <form method="POST" action="{% url 'emprendimientos:eliminar_emprendimiento' emprendimiento.pk %}">
-          {% csrf_token %}
-          <div class="d-flex justify-content-end">
-            <button type="button" class="btn btn-basic me-2" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-danger">Eliminar</button>
-          </div>
-        </form>
+        <!-- La eliminación ahora se maneja por JavaScript con la API -->
+        <div class="d-flex justify-content-end">
+          <button type="button" class="btn btn-basic me-2" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="confirmarEliminarEmprendimiento">Eliminar</button>
+        </div>
       </div>
 
     </div>

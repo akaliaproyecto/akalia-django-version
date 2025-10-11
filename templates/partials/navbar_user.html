@@ -83,14 +83,14 @@
                             </span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end " aria-labelledby="userDropdown">
-                            <li class="ps-3 fw-semibold user-name">Hola {{ user.first_name }}</li>
+                            <li class="ps-3 fw-semibold user-name">Hola <span id="user-first-name"></span></li>
                             <li><a class="dropdown-item user-profile" href="{% url 'usuarios:perfil' %}">Ver perfil</a></li>
                             <li><a class="dropdown-item user-emprendimientos" href="{% url 'emprendimientos:listar_emprendimientos' %}">Ver emprendimientos</a></li>
                             <li><a class="dropdown-item" href="{% url 'productos:lista_productos' %}">Ver productos</a></li>
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
-                            <li><a class="dropdown-item text-danger" href="{% url 'usuarios:logout' %}" > <svg
+                            <li><a class="dropdown-item text-danger" href="#" onclick="cerrarSesion(); return false;"> <svg
                                         xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 28 28"
                                         fill="none">
                                         <mask id="mask0_168_49" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0"

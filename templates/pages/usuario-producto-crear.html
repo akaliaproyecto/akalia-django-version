@@ -3,66 +3,47 @@
 {% load static %}
 
 {% block content %}
-<div class="d-flex flex-row h-100">
+    <div class="d-flex flex-row h-100">
   {% include 'partials/sidebar.html' %}
   <main class="flex-grow-1 d-flex flex-column justify-content-center align-items-center py-5">
     <section class="usuario-perfil-card overflow-scroll">
       <h2 class="usuario-perfil-title">Agregar Producto</h2>
       <div class="usuario-perfil-info">
-        <form method="POST" action="{% url 'productos:crear_producto' %}" enctype="multipart/form-data">
-          {% csrf_token %}
+        <form id="form-agregar-producto" enctype="multipart/form-data" novalidate>
           <div class="mb-3">
-            <label for="nombre" class="form-label usuario-perfil-label">Título del
-              producto</label>
-            <input type="text" name="nombre" id="nombre" class="form-control" required minlength="3" maxlength="100"
-              pattern="[^
-]{3,100}" oninvalid="this.setCustomValidity('El título debe tener entre 3 y 100 caracteres.')"
-              oninput="this.setCustomValidity('')">
+            <label for="nombre" class="form-label usuario-perfil-label">Título del producto</label>
+            <input type="text" name="nombre" id="nombre" class="form-control" required minlength="3" maxlength="100">
             <small class="text-muted">Máximo 100 caracteres.</small>
           </div>
 
           <div class="mb-3">
             <hr>
-            <label for="imagenes" class="form-label usuario-perfil-label">Agregar
-              imágenes</label>
-            <input type="file" name="imagenes" id="imagenes" class="form-control" multiple accept="image/*" required>
+            <label for="imagenes" class="form-label usuario-perfil-label">Agregar imágenes</label>
+            <input type="file" name="imagenes" id="imagenes" class="form-control" multiple accept="image/*">
             <small class="text-muted">Puedes seleccionar mínimo 1 y máximo 10 imágenes para agregar.</small>
           </div>
 
           <div class="mb-3">
             <label for="descripcion" class="form-label usuario-perfil-label">Descripción</label>
-            <textarea name="descripcion" id="descripcion" class="form-control" rows="4" required minlength="10"
-              maxlength="1000"
-              oninvalid="this.setCustomValidity('La descripción debe tener entre 10 y 1000 caracteres.')"
-              oninput="this.setCustomValidity('')"></textarea>
+            <textarea name="descripcion" id="descripcion" class="form-control" rows="4" required minlength="10" maxlength="1000"></textarea>
           </div>
 
           <div class="mb-3">
             <label for="precio" class="form-label usuario-perfil-label">Precio</label>
-            <input type="number" name="precio" id="precio" class="form-control" value="0" required step="0.01" min="0"
-              max="9999999" oninvalid="this.setCustomValidity('Ingresa un precio válido mayor a 0.')"
-              oninput="this.setCustomValidity('')">
+            <input type="number" name="precio" id="precio" class="form-control" value="0" required step="0.01" min="0" max="9999999">
           </div>
 
           <div class="mb-3">
-            <label for="emprendimiento" class="form-label usuario-perfil-label">Emprendimiento</label>
-            <select name="emprendimiento" id="emprendimiento" class="form-select" required>
-              {% for emp in emprendimientos %}
-              <option value="{{ emp.pk }}">
-                {{ emp.nombre }}
-              </option>
-              {% endfor %}
+            <label for="emprendimiento_id" class="form-label usuario-perfil-label">Emprendimiento</label>
+            <select name="emprendimiento_id" id="emprendimiento_id" class="form-select" required>
+              <option value="">Cargando emprendimientos...</option>
             </select>
           </div>
 
           <div class="mb-3">
             <label class="form-label usuario-perfil-label">Categorías</label>
             <select name="categoria" id="categoria" class="form-select" required>
-              {% for cat in categorias %}
-              <option value="{{ cat.pk }}">
-                {{ cat.nombre }}
-              </option>
-              {% endfor %}
+              <option value="">Cargando categorías...</option>
             </select>
           </div>
 
@@ -77,10 +58,48 @@
             </button>
           </div>
         </form>
-
-
       </div>
     </section>
   </main>
 </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'akalia/js/productos-api.js' %}"></script>
+    <script src="{% static 'akalia/js/emprendimientos-api.js' %}"></script>
+    <script>
+      // Cargar emprendimientos y categorías en los selects
+      document.addEventListener('DOMContentLoaded', async function() {
+        const selectEmprendimiento = document.getElementById('emprendimiento_id');
+        const selectCategoria = document.getElementById('categoria');
+        
+        try {
+          // Cargar solo los emprendimientos del usuario autenticado
+          const emprendimientos = await listarEmprendimientos(true);
+          selectEmprendimiento.innerHTML = '<option value="">Selecciona un emprendimiento</option>';
+          emprendimientos.forEach(emp => {
+            const option = document.createElement('option');
+            option.value = emp.id;
+            option.textContent = emp.nombre;
+            selectEmprendimiento.appendChild(option);
+          });
+          
+          // Cargar categorías desde la API
+          const response = await fetchAuth('/api/categorias/');
+          const categorias = await response.json();
+          selectCategoria.innerHTML = '<option value="">Selecciona una categoría</option>';
+          categorias.forEach(cat => {
+            const option = document.createElement('option');
+            option.value = cat.id;
+            option.textContent = cat.nombre;
+            selectCategoria.appendChild(option);
+          });
+          
+        } catch (error) {
+          console.error('Error al cargar datos:', error);
+          selectEmprendimiento.innerHTML = '<option value="">Error al cargar emprendimientos</option>';
+          selectCategoria.innerHTML = '<option value="">Error al cargar categorías</option>';
+        }
+      });
+    </script>
 {% endblock %}

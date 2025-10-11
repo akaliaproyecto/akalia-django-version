@@ -56,3 +56,27 @@ body.akalia-bg {
     background-color: #FFFEFC;
     border: 1px solid #07312d;
 }
+
+/* Estilos para validaciones */
+.akalia-input.is-invalid {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.akalia-input.is-valid {
+    border-color: #28a745;
+    background-color: #f0fff4;
+}
+
+.invalid-feedback {
+    display: none;
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: #dc3545;
+}
+
+.invalid-feedback[style*="display: block"],
+.invalid-feedback.d-block {
+    display: block !important;
+}

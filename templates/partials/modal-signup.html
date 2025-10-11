@@ -1,0 +1,67 @@
+<div class="modal fade" id="registerModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content akalia-modal">
+      <div class="modal-header border-0">
+        <h5 class="modal-title">Crear cuenta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+
+        <form id="registerForm" method="POST" novalidate>
+          {% if form.errors %}
+            <div class="alert alert-danger">
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <div>{{ error }}</div>
+                {% endfor %}
+              {% endfor %}
+              {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% csrf_token %}
+
+          <div class="mb-3 text-start">
+            <label for="email" class="form-label">Dirección de correo electrónico</label>
+            <input type="email" class="akalia-input" id="email" name="email" autocomplete="email">
+            <div id="emailError" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label for="nombreUsuario" class="form-label">Nombre</label>
+            <input type="text" class="akalia-input" id="nombreUsuario" name="first_name" autocomplete="given-name">
+            <div id="nombreError" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label for="apellidoUsuario" class="form-label">Apellido</label>
+            <input type="text" class="akalia-input" id="apellidoUsuario" name="last_name" autocomplete="family-name">
+            <div id="apellidoError" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label for="telefono" class="form-label">Teléfono (opcional)</label>
+            <input type="text" class="akalia-input" id="telefono" name="telefono" autocomplete="tel">
+            <div id="telefonoError" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label for="contrasena" class="form-label">Contraseña</label>
+            <input type="password" class="akalia-input" id="contrasena" name="password1" autocomplete="new-password">
+            <div id="contrasenaError" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label for="confirmarContrasena" class="form-label">Repite la contraseña</label>
+            <input type="password" class="akalia-input" id="confirmarContrasena" name="password2" autocomplete="new-password">
+            <div id="confirmarContrasenaError" class="invalid-feedback"></div>
+          </div>
+
+          <button type="submit" class="btn btn-terracota w-100 mb-3">Crear cuenta</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

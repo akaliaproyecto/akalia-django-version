@@ -9,9 +9,7 @@
     <section class="usuario-perfil-card">
       <h2 class="usuario-perfil-title m-0">Nuevo Emprendimiento</h2>
       <div class="usuario-perfil-info">
-        <form id="form-agregar-emprendimiento" enctype="multipart/form-data" method="POST">
-          {% csrf_token %}
-
+        <form id="form-agregar-emprendimiento" enctype="multipart/form-data" novalidate>
           <div class="mb-3">
             <label for="nombre" class="form-label">Nombre</label>
             <input type="text" class="form-control" id="nombre" name="nombre" required>
@@ -19,7 +17,7 @@
 
           <div class="mb-3">
             <label for="logo" class="form-label">Logo</label>
-            <input class="form-control" type="file" id="logo" name="logo" accept="image/*" required>
+            <input class="form-control" type="file" id="logo" name="logo" accept="image/*">
           </div>
 
           <div class="mb-3">
@@ -34,4 +32,8 @@
     </section>
   </main>
 </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'akalia/js/emprendimientos-api.js' %}"></script>
 {% endblock %}
